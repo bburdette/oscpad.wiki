@@ -64,7 +64,7 @@ To run oscpad (after building oscpad using [cargo](http://doc.crates.io/), the c
       "ip": "0.0.0.0:3030",
       "wip": "0.0.0.0:1234",
       "oscrecvip": "localhost:9000",
-      "oscsendip": "localhost:9000"
+      "oscsendip": "localhost:7070"
     }
 
 In it, there's the html file to serve up, which is created by compiling the elm project.  The gui file specifies the touch control layout.  ip and wip are the html web server and websockets ip addresses, respectively.  These are set to "0.0.0.0", which allows local or external access to the web server at your current IP address.  The elm is hardcoded to port 1234 for wip, so don't change that port.  The oscrecvip is where oscpad receives OSC messages, and oscpad sends OSC messages to the oscsendip address. 
