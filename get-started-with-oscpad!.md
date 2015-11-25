@@ -54,7 +54,9 @@ Here's the result of those commands:
 
 ![sample layout](https://raw.githubusercontent.com/wiki/bburdette/oscpad/images/sample_controls_altered.jpg)
 
-To get started (after building oscpad using cargo) you'll need to have a server config file.  This is 'genericconfig.json' from the oscpad/examples directory:
+All currently connected web clients will get updates, so that they all display the controls in the same state.  
+
+To run oscpad (after building oscpad using cargo) you'll need to have a server config file.  This is 'genericconfig.json' from the oscpad/examples directory:
 
     {
       "htmlfile": "elm/Main.html",
@@ -65,4 +67,4 @@ To get started (after building oscpad using cargo) you'll need to have a server 
       "oscsendip": "localhost:9000"
     }
 
-In it, there's the html file to serve up, which is created by compiling the elm project.  The gui file specifies the touch control layout.  ip and wip are the web server and websockets ip addresses, respectively.  Ip "0.0.0.0" allows local or external access to the web server at your current IP address.  The elm is hardcoded to port 1234 for websockets so don't change that.  The oscrecvip is where oscpad receives OSC messages, and oscpad sends OSC messages to the oscsendip address. 
+In it, there's the html file to serve up, which is created by compiling the elm project.  The gui file specifies the touch control layout.  ip and wip are the html web server and websockets ip addresses, respectively.  These are set to "0.0.0.0", which allows local or external access to the web server at your current IP address.  The elm is hardcoded to port 1234 for wip, so don't change that port.  The oscrecvip is where oscpad receives OSC messages, and oscpad sends OSC messages to the oscsendip address. 
