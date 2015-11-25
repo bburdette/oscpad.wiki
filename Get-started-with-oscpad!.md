@@ -1,4 +1,4 @@
-Oscpad gives you a simple way to make touchscreen control panels which you can access via web browser.  
+Oscpad gives you a simple way to make touchscreen control panels which you can access via web browser (currently opera seems to work best).  
 
 
     {
