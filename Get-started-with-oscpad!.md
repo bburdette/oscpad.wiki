@@ -56,7 +56,7 @@ Here's the result of those commands:
 
 All currently connected web clients will get updates, so that they all display the controls in the same state.  
 
-To run oscpad (after building oscpad using cargo) you'll need to have a server config file.  This is 'genericconfig.json' from the oscpad/examples directory:
+To run oscpad (after building oscpad using [cargo](http://doc.crates.io/), the command is just "cargo build") you'll need to have a server config file.  This is 'genericconfig.json' from the oscpad/examples directory:
 
     {
       "htmlfile": "elm/Main.html",
