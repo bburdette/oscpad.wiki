@@ -2,6 +2,8 @@ Oscpad is a simple way to make touchscreen control panels which you can access v
 
 **Ultra quick startup:**
 
+First, install the openssl lib, and cargo/rust. For ARMv7 computers (raspberry pi 2 for instance) get your rust [here](https://github.com/warricksothr/RustBuild).
+
     $ cargo install oscpad
     $ ~/.cargo/bin/oscpad -mkconfigs server.conf gui.conf
     $ ~/.cargo/bin/oscpad server.conf
