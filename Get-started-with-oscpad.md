@@ -1,5 +1,16 @@
 Oscpad is a simple way to make touchscreen control panels which you can access via web browser (currently opera seems to work best).  
 
+**Ultra quick startup:**
+
+    $ cargo install oscpad
+    $ ~/.cargo/bin/oscpad -mkconfigs server.conf gui.conf
+    $ ~/.cargo/bin/oscpad server.conf
+
+Then, go to localhost:3030 with your web browser.  Try two web browser windows at once!  Both will be updated with the latest control states.  
+
+**Configuration and etc**
+
+You configure the oscpad controls with a json file, like this one:
 
     {
       "title": "test",
