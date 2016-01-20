@@ -10,6 +10,8 @@ First, install the openssl lib, and cargo/rust. For ARMv7 computers (raspberry p
 
 Then, go to localhost:3030 with your web browser.  Try two web browser windows at once!  Both will be updated with the latest control states.  
 
+If you don't want to install rust/cargo, arm binaries are [here](https://drive.google.com/folderview?id=0B0C7MeOQIbZkQmJCZE5RSDY5Q2M&usp=sharing).  Compiled on a banana pi with arch, so they may or may not work for you.  
+
 **Configuration and etc**
 
 You configure the oscpad controls with a json file, like this one:
