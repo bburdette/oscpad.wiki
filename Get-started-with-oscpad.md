@@ -89,7 +89,7 @@ This layout is for simulating the [Cyclophone](http://boulderhackerspace.com/wik
 
 ![cyclophone layout](https://raw.githubusercontent.com/wiki/bburdette/oscpad/images/cyclophone.png)
 
-Since oscpad's OSC message are in a different format from what the cyclophone generates, the [cyclosim](https://github.com/chronopoulos/cyclophone/tree/master/rust/cyclosim) program is necessary to translate.  It also makes the 24 key sliders spring up to top of their range, similar to how the physical keys work on the cyclophone instrument.  
+Since oscpad's OSC messages are in a different format from what the real cyclophone generates, the [cyclosim](https://github.com/chronopoulos/cyclophone/tree/master/rust/cyclosim) program is necessary to translate.  It also makes the 24 key sliders spring up to top of their range, similar to how the physical keys work on the cyclophone instrument.  
 
 Of note in the [cyclophone gui layout file](https://github.com/chronopoulos/cyclophone/blob/master/rust/cyclosim/cyclogui.json) are the proportion arrays.  For instance the top level sizer contains this line:
 
