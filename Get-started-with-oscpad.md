@@ -1,4 +1,4 @@
-Oscpad is a simple way to make touchscreen control panels which you can access via web browser.  
+Oscpad is a simple way to make a touchscreen control panel which you can access via web browser.  
 
 **Ultra quick startup:**
 
@@ -21,7 +21,6 @@ You configure the oscpad controls with a json file, like this one:
       "rootControl": 
         { "type": "sizer",
           "orientation": "vertical",
-          "name": "szname",
           "controls": [
           ,{ "type": "label"
            , "name": "lb3"
@@ -71,7 +70,7 @@ Here's the result of those commands:
 
 All currently connected web clients will get updates, so that they all display the controls in the same state.  
 
-To run oscpad (after building oscpad using [cargo](http://doc.crates.io/), the command is just "cargo build") you'll need to have a server config file.  This is 'genericconfig.json' from the oscpad/examples directory:
+To run oscpad (after building oscpad using [cargo](http://doc.crates.io/), the command is just "cargo build") you'll need to have a server config file as well as the gui file.  Oscpad will generate example files for you with the -mkconfigs command.  This is 'genericconfig.json' from the oscpad/examples directory:
 
     {
       "htmlfile": "elm/Main.html",
@@ -82,4 +81,18 @@ To run oscpad (after building oscpad using [cargo](http://doc.crates.io/), the c
       "oscsendip": "localhost:7070"
     }
 
-In it, there's the html file to serve up, which is created by compiling the elm project.  The project comes with a precompiled main.html.  The gui file specifies the touch control layout.  ip and wip are the html web server and websockets ip addresses, respectively.  These are set to "0.0.0.0", which allows local or external access to the web server at your current IP address.  The elm is hardcoded to port 1234 for wip, so don't change that port.  The oscrecvip is where oscpad receives OSC messages, and oscpad sends OSC messages to the oscsendip address. 
+In it, there's the html file to serve up, only needed if you are hacking on the elm code.  If this entry is missing (the default with -mkconfigs), then oscpad uses a precompiled html string stored in the exe itself.  Nex, the 'guifile' specifies the touch control layout.  ip and wip are the html web server and websockets ip addresses, respectively.  These are set to "0.0.0.0", which allows local or external access to the web server at your current IP address.  The elm is hardcoded to port 1234 for wip, so don't change that port.  The oscrecvip is where oscpad receives OSC messages, and oscpad sends OSC messages to the oscsendip address. 
+
+**A more elaborate example**
+
+This layout is for simulating the [Cyclophone](http://boulderhackerspace.com/wiki/index.php?title=Cyclophone), a controller which sends out osc messages.  It has 24 keys, 3 buttons, 3 knobs, and a 5 way selector switch.  With this layout I can test the cyclophone audio engine without needing the physical instrument.
+
+![cyclophone layout](https://raw.githubusercontent.com/wiki/bburdette/oscpad/images/cyclophone.png)
+
+Since oscpad's OSC message are in a different format from what the cyclophone generates, the [cyclosim](https://github.com/chronopoulos/cyclophone/tree/master/rust/cyclosim) program is necessary to translate.  It also makes the 24 key sliders spring up to top of their range, similar to how the physical keys work on the cyclophone instrument.  
+
+Of note in the [cyclophone gui layout file](https://github.com/chronopoulos/cyclophone/blob/master/rust/cyclosim/cyclogui.json) are the proportion arrays.  For instance the top level sizer contains this line:
+
+      "proportions": [0.1,0.2,0.7],
+
+This sizer contains 3 controls (which are themselves sizers), and normally each one would get 1/3 of the available drawing space.  The proportion array lets you change the relative size of each element.  In general the numbers should add up to 1.
