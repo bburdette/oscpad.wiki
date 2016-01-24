@@ -1,6 +1,6 @@
 Oscpad is a simple way to make a touchscreen control panel which you can access via web browser.  
 
-**Ultra quick startup:**
+**Quick startup:**
 
 First, install the openssl lib, and [cargo/rust](http://doc.crates.io/). For ARMv7 computers (raspberry pi 2 for instance) get your rust [here](https://github.com/warricksothr/RustBuild).  Then, 
 
