@@ -79,7 +79,11 @@ To run oscpad (after building oscpad using [cargo](http://doc.crates.io/), the c
       "oscsendip": "localhost:7070"
     }
 
-In it, there's the html file to serve up, only needed if you are hacking on the elm code.  If this entry is missing (the default with -mkconfigs), then oscpad uses a precompiled html string stored in the exe itself.  Nex, the 'guifile' specifies the touch control layout.  ip and wip are the html web server and websockets ip addresses, respectively.  These are set to "0.0.0.0", which allows local or external access to the web server at your current IP address.  The elm is hardcoded to port 1234 for wip, so don't change that port.  The oscrecvip is where oscpad receives OSC messages, and oscpad sends OSC messages to the oscsendip address. 
+In it, the 'guifile' specifies the touch control layout.  Next there's the html file to serve up, only needed if you are hacking on the elm code.  If this entry is missing (the default with -mkconfigs), then oscpad uses a precompiled html string stored in the exe itself.  
+
+ip, the http-port and websockets-port specify the html web server and websockets ip addresses, respectively.  By default ip is set to "0.0.0.0", which allows local or external access to the web server at your current IP address.  
+
+The oscrecvip is where oscpad receives OSC messages, and oscpad sends OSC messages to the oscsendip address. 
 
 **A more elaborate example**
 
