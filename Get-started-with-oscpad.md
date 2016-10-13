@@ -70,11 +70,11 @@ All currently connected web clients will get updates, so that they all display t
 
 To run oscpad (after building oscpad using [cargo](http://doc.crates.io/), the command is just "cargo build") you'll need to have a server config file as well as the gui file.  Oscpad will generate example files for you with the -mkconfigs command.  This is 'genericconfig.json' from the oscpad/examples directory:
 
-    {
-      "htmlfile": "elm/Main.html",
-      "guifile": "examples/echotest/echoguiconfig.json",
-      "ip": "0.0.0.0:3030",
-      "wip": "0.0.0.0:1234",
+    { "guifile": "example_projects/echotest/echoguiconfig.json", 
+      "htmlfile": "elm/index.html+main.js",
+      "ip": "0.0.0.0",
+      "http-port": "3030",
+      "websockets-port": "1234",
       "oscrecvip": "localhost:9000",
       "oscsendip": "localhost:7070"
     }
