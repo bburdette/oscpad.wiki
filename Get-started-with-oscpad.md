@@ -57,11 +57,11 @@ Once you're created a control panel, you can point it at an OSC program to recei
 
 One can send messages the other way, to change the state of the controls from the OSC side.  The program oscsend (not my program) can do this, just sending the same message back to the server.  Here I change the label text, then change the button state to pressed, then change the slider position.  
 
-    [bburdette@nixosthe1:~]$ oscsend localhost 9000 "lb3" ss "l_label" "test text"
+    [bburdette@nixosthe1:~]$ oscsend localhost 9000 "lb3" ss "label" "test text"
 
-    [bburdette@nixosthe1:~]$ oscsend localhost 9000 "b1" s "b_pressed"
+    [bburdette@nixosthe1:~]$ oscsend localhost 9000 "b1" s "pressed"
 
-    [bburdette@nixosthe1:~]$ oscsend localhost 9000 "hs2" sf "s_moved" 0.75
+    [bburdette@nixosthe1:~]$ oscsend localhost 9000 "hs2" sf "location" 0.75
 
 
 Here's the result of those commands:
